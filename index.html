@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klangfabrik Harburg – Musikschule Hamburg</title>
+  <style>
+    :root {
+      --orange: #E8521A;
+      --orange-light: #FF6B35;
+      --dark: #141414;
+      --dark2: #1E1E1E;
+      --dark3: #2A2A2A;
+      --gray: #888;
+      --light: #F5F3EF;
+      --white: #fff;
+      --font-head: 'Georgia', serif;
+      --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--dark);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 4rem;
+      background: rgba(20,20,20,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-logo {
+      font-family: var(--font-head);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta {
+      background: var(--orange);
+      color: var(--white) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 4px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--orange-light); color: var(--white) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 0 4rem;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(135deg, rgba(232,82,26,0.15) 0%, transparent 60%),
+        linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(20,20,20,1) 95%),
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23141414"/><circle cx="50" cy="50" r="40" fill="none" stroke="%23222" stroke-width="1"/></svg>');
+    }
+    /* Animated sound waves */
+    .waves {
+      position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+      display: flex; align-items: center; gap: 6px; opacity: 0.25;
+    }
+    .wave-bar {
+      width: 4px; background: var(--orange); border-radius: 2px;
+      animation: waveAnim 1.2s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(1) { height: 40px; animation-delay: 0s; }
+    .wave-bar:nth-child(2) { height: 80px; animation-delay: 0.1s; }
+    .wave-bar:nth-child(3) { height: 120px; animation-delay: 0.2s; }
+    .wave-bar:nth-child(4) { height: 160px; animation-delay: 0.3s; }
+    .wave-bar:nth-child(5) { height: 200px; animation-delay: 0.4s; }
+    .wave-bar:nth-child(6) { height: 240px; animation-delay: 0.5s; }
+    .wave-bar:nth-child(7) { height: 200px; animation-delay: 0.6s; }
+    .wave-bar:nth-child(8) { height: 160px; animation-delay: 0.7s; }
+    .wave-bar:nth-child(9) { height: 120px; animation-delay: 0.8s; }
+    .wave-bar:nth-child(10) { height: 80px; animation-delay: 0.9s; }
+    .wave-bar:nth-child(11) { height: 40px; animation-delay: 1.0s; }
+    @keyframes waveAnim {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--orange);
+      border: 1px solid var(--orange);
+      padding: 0.3rem 0.9rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: var(--font-head);
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em { color: var(--orange); font-style: normal; }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.65);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-primary:hover { background: var(--orange-light); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      padding: 0.9rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--orange); background: rgba(232,82,26,0.1); }
+
+    .hero-stats {
+      position: absolute; bottom: 3rem; left: 4rem; right: 4rem;
+      z-index: 1;
+      display: flex; gap: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 2rem;
+    }
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--orange);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 4rem; }
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      color: rgba(255,255,255,0.55);
+      font-size: 1.05rem;
+      max-width: 540px;
+    }
+    .section-header { margin-bottom: 3.5rem; }
+
+    /* ── INSTRUMENTS ── */
+    #angebot { background: var(--dark2); }
+    .instruments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1px;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .instrument-card {
+      background: var(--dark3);
+      padding: 2rem 1.5rem;
+      display: flex; flex-direction: column;
+      gap: 0.7rem;
+      transition: background 0.2s;
+      cursor: default;
+    }
+    .instrument-card:hover { background: #333; }
+    .instrument-icon { font-size: 2rem; }
+    .instrument-name {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .instrument-desc { font-size: 0.82rem; color: rgba(255,255,255,0.5); }
+
+    /* ── SPECIAL PROGRAMS ── */
+    #programme {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .programme-header { grid-column: 1 / -1; }
+    .programme-card {
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 8px;
+      padding: 2.5rem;
+    }
+    .programme-card.featured {
+      background: linear-gradient(135deg, rgba(232,82,26,0.15), rgba(232,82,26,0.05));
+      border-color: rgba(232,82,26,0.3);
+    }
+    .prog-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--orange);
+      color: var(--white);
+      padding: 0.2rem 0.7rem;
+      border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+    .prog-title {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      margin-bottom: 0.7rem;
+    }
+    .prog-desc { color: rgba(255,255,255,0.6); font-size: 0.92rem; line-height: 1.7; }
+    .prog-detail {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    /* ── PREISE ── */
+    #preise { background: var(--dark2); }
+    .preise-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .preise-card {
+      background: var(--dark3);
+      border-radius: 8px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .preise-card.highlight {
+      border-color: var(--orange);
+      background: linear-gradient(135deg, rgba(232,82,26,0.12), var(--dark3));
+    }
+    .preise-card.highlight::before {
+      content: 'Beliebt';
+      position: absolute; top: 1rem; right: 1rem;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+    }
+    .preise-format { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.8rem; }
+    .preise-title { font-family: var(--font-head); font-size: 1.2rem; margin-bottom: 1.5rem; }
+    .preise-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+    .preise-list li {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.9rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .preise-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .preise-list .duration { color: rgba(255,255,255,0.6); }
+    .preise-list .price { font-weight: 700; color: var(--white); }
+    .preise-note {
+      margin-top: 1.2rem;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.5;
+    }
+
+    /* ── PROBESTUNDE BANNER ── */
+    .probe-banner {
+      background: linear-gradient(135deg, var(--orange), #c0420e);
+      border-radius: 12px;
+      padding: 3rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .probe-banner h2 {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    .probe-banner p { opacity: 0.85; max-width: 500px; }
+    .btn-white {
+      display: inline-block;
+      background: var(--white);
+      color: var(--orange);
+      padding: 0.9rem 2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 0.1s;
+      flex-shrink: 0;
+    }
+    .btn-white:hover { transform: translateY(-1px); }
+
+    /* ── KONTAKT ── */
+    #kontakt {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .kontakt-header { grid-column: 1 / -1; }
+    .kontakt-info { display: flex; flex-direction: column; gap: 2rem; }
+    .kontakt-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .kontakt-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(232,82,26,0.15);
+      border: 1px solid rgba(232,82,26,0.3);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .kontakt-item-title { font-weight: 600; margin-bottom: 0.2rem; }
+    .kontakt-item-text { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+    .kontakt-item-text a { color: var(--orange); text-decoration: none; }
+    .kontakt-item-text a:hover { text-decoration: underline; }
+
+    .kontakt-form { display: flex; flex-direction: column; gap: 1rem; }
+    .kontakt-form input,
+    .kontakt-form select,
+    .kontakt-form textarea {
+      background: var(--dark3);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px;
+      color: var(--white);
+      padding: 0.9rem 1rem;
+      font-size: 0.9rem;
+      font-family: var(--font-body);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .kontakt-form input:focus,
+    .kontakt-form select:focus,
+    .kontakt-form textarea:focus { border-color: var(--orange); }
+    .kontakt-form select option { background: var(--dark3); }
+    .kontakt-form textarea { resize: vertical; min-height: 130px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a0a0a;
+      padding: 3rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-logo {
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      color: var(--white);
+    }
+    .footer-logo span { color: var(--orange); }
+    .footer-text { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--orange); }
+
+    /* ── DIVIDER ── */
+    .divider-section { padding: 0 4rem; }
+    .divider { border: none; border-top: 1px solid rgba(255,255,255,0.06); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Klang<span>Fabrik</span></a>
+  <ul class="nav-links">
+    <li><a href="#angebot">Angebot</a></li>
+    <li><a href="#programme">Programme</a></li>
+    <li><a href="#preise">Preise</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+    <li><a href="#kontakt" class="nav-cta">Probestunde</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="waves">
+    <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+    <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+    <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+    <div class="wave-bar"></div><div class="wave-bar"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">Musikschule Hamburg-Harburg</div>
+    <h1>Dein Klang.<br>Deine <em>Bühne.</em></h1>
+    <p>Gitarre, Schlagzeug, Gesang, Klavier und mehr – wir bringen Musik in dein Leben. Für Kinder, Jugendliche und Erwachsene in Hamburg-Harburg.</p>
+    <div class="hero-btns">
+      <a href="#kontakt" class="btn-primary">Kostenlose Probestunde</a>
+      <a href="#angebot" class="btn-outline">Unser Angebot</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Instrumente</div>
+    </div>
+    <div>
+      <div class="stat-num">Alle</div>
+      <div class="stat-label">Altersgruppen</div>
+    </div>
+    <div>
+      <div class="stat-num">1</div>
+      <div class="stat-label">Probestunde gratis</div>
+    </div>
+    <div>
+      <div class="stat-num">Harburg</div>
+      <div class="stat-label">Hamburg</div>
+    </div>
+  </div>
+</section>
+
+<!-- ANGEBOT -->
+<section id="angebot">
+  <div class="section-header">
+    <div class="section-label">Unterrichtsangebot</div>
+    <h2 class="section-title">Dein Instrument wartet</h2>
+    <p class="section-sub">Wir unterrichten alle Levels – vom ersten Griff bis zur Bühnenreife. Einzel- und Gruppenunterricht verfügbar.</p>
+  </div>
+  <div class="instruments-grid">
+    <div class="instrument-card">
+      <div class="instrument-icon">🎸</div>
+      <div class="instrument-name">Gitarre</div>
+      <div class="instrument-desc">Akustik, E-Gitarre & Bass für alle Levels</div>
+    </div>
+    <div class="instrument-card">
+      <div class="instrument-icon">🥁</div>
+      <div class="instrument-name">Schlagzeug</div>
+      <div class="instrument-desc">Drumkit & Cajon, Grooves von Pop bis Jazz</div>
+    </div>
+    <div class="instrument-card">
+      <div class="instrument-icon">🎹</div>
+      <div class="instrument-name">Klavier / Keys</div>
+      <div class="instrument-desc">Klassik, Pop, Improvisation & Keyboard</div>
+    </div>
+    <div class="instrument-card">
+      <div class="instrument-icon">🎤</div>
+      <div class="instrument-name">Gesang</div>
+      <div class="instrument-desc">Stimmbildung, Technik & Performance</div>
+    </div>
+    <div class="instrument-card">
+      <div class="instrument-icon">🎷</div>
+      <div class="instrument-name">Saxophon</div>
+      <div class="instrument-desc">Alt- & Tenorsaxophon, auch Klarinette</div>
+    </div>
+    <div class="instrument-card">
+      <div class="instrument-icon">🎻</div>
+      <div class="instrument-name">Geige / Cello</div>
+      <div class="instrument-desc">Klassische Streicher für Jung und Alt</div>
+    </div>
+    <div class="instrument-card">
+      <div class="instrument-icon">🎵</div>
+      <div class="instrument-name">Ukulele</div>
+      <div class="instrument-desc">Leichter Einstieg, großer Spaß</div>
+    </div>
+    <div class="instrument-card">
+      <div class="instrument-icon">🎶</div>
+      <div class="instrument-name">Band-Coaching</div>
+      <div class="instrument-desc">Zusammenspiel, Arrangement & Auftritte</div>
+    </div>
+    <div class="instrument-card">
+      <div class="instrument-icon">🎼</div>
+      <div class="instrument-name">Harmonielehre</div>
+      <div class="instrument-desc">Musiktheorie & Gehörbildung</div>
+    </div>
+    <div class="instrument-card">
+      <div class="instrument-icon">✍️</div>
+      <div class="instrument-name">Songwriting</div>
+      <div class="instrument-desc">Eigene Songs schreiben & produzieren</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBESTUNDE BANNER -->
+<div style="padding: 0 4rem;">
+  <div class="probe-banner">
+    <div>
+      <h2>Erste Stunde kostenlos</h2>
+      <p>Noch unsicher welches Instrument? Kein Problem – die Probestunde ist unverbindlich und kostenlos. Lern uns und deine Lehrkraft kennen.</p>
+    </div>
+    <a href="#kontakt" class="btn-white">Jetzt anmelden →</a>
+  </div>
+</div>
+
+<!-- PROGRAMME -->
+<section style="padding: 6rem 4rem;">
+  <div class="section-header programme-header">
+    <div class="section-label">Besondere Programme</div>
+    <h2 class="section-title">Für jeden das Richtige</h2>
+    <p class="section-sub">Vom Kleinkind bis zum Erwachsenen – spezielle Programme für jede Lebensphase.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+    <div class="programme-card featured">
+      <span class="prog-tag">Ab 3 Jahren</span>
+      <div class="prog-title">KlangGarten</div>
+      <p class="prog-desc">Musikalische Früherziehung für die Kleinsten. In spielerischer Atmosphäre entdecken Kinder zwischen 3 und 6 Jahren Rhythmus, Melodie und ihre eigene Musikalität.</p>
+      <div class="prog-detail">45 Min · 34 € / Monat</div>
+    </div>
+    <div class="programme-card">
+      <span class="prog-tag">Ab 8 Jahren</span>
+      <div class="prog-title">Kinderchor</div>
+      <p class="prog-desc">Singen macht glücklich – besonders in der Gruppe! Unser Kinderchor bringt Kinder zusammen, stärkt das Selbstbewusstsein und macht riesig Spaß.</p>
+      <div class="prog-detail">Chor-Format · ab 32 € / Monat</div>
+    </div>
+    <div class="programme-card">
+      <span class="prog-tag">Erwachsene</span>
+      <div class="prog-title">Chor (Pop, 60s/70s, Gospel)</div>
+      <p class="prog-desc">Singen ohne Vorkenntnisse. Unsere Chöre vereinen Menschen mit Freude an Musik – von Pop über 60s & 70s bis hin zu New Gospel.</p>
+      <div class="prog-detail">90 Min · 32 € / Monat</div>
+    </div>
+    <div class="programme-card">
+      <span class="prog-tag">Alle Levels</span>
+      <div class="prog-title">Workshops & Schülerkonzerte</div>
+      <p class="prog-desc">Regelmäßige Workshops zu Gesang, Bühnenpräsenz und mehr. Schülerkonzerte geben dir die Chance, das Gelernte auf der Bühne zu erleben.</p>
+      <div class="prog-detail">Termine auf Anfrage</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider-section"><hr class="divider" /></div>
+
+<!-- PREISE -->
+<section id="preise">
+  <div class="section-header">
+    <div class="section-label">Preise</div>
+    <h2 class="section-title">Transparent & fair</h2>
+    <p class="section-sub">Wöchentlicher Unterricht, monatliche Abrechnung. Gültig ab 01.03.2024.</p>
+  </div>
+  <div class="preise-grid">
+    <div class="preise-card">
+      <div class="preise-format">Einzelunterricht</div>
+      <div class="preise-title">1 : 1 – ganz für dich</div>
+      <ul class="preise-list">
+        <li><span class="duration">30 Minuten</span><span class="price">79 € / Mo.</span></li>
+        <li><span class="duration">45 Minuten</span><span class="price">107 € / Mo.</span></li>
+        <li><span class="duration">60 Minuten</span><span class="price">136 € / Mo.</span></li>
+      </ul>
+      <p class="preise-note">Wöchentlich, exkl. Hamburger Schulferien & gesetzl. Feiertage.</p>
+    </div>
+    <div class="preise-card highlight">
+      <div class="preise-format">Gruppenunterricht</div>
+      <div class="preise-title">Gemeinsam lernen</div>
+      <ul class="preise-list">
+        <li><span class="duration">2er-Gruppe · 45 Min</span><span class="price">65 € / Mo.</span></li>
+        <li><span class="duration">3er-Gruppe · 45 Min</span><span class="price">58 € / Mo.</span></li>
+        <li><span class="duration">Kinder &lt;10 J · 2er · 30 Min</span><span class="price">52 € / Mo.</span></li>
+      </ul>
+      <p class="preise-note">Ideal für Geschwister, Freunde oder Paare.</p>
+    </div>
+    <div class="preise-card">
+      <div class="preise-format">Spezialformate</div>
+      <div class="preise-title">Chor & KlangGarten</div>
+      <ul class="preise-list">
+        <li><span class="duration">Chor · 90 Min</span><span class="price">32 € / Mo.</span></li>
+        <li><span class="duration">KlangGarten · 45 Min</span><span class="price">34 € / Mo.</span></li>
+      </ul>
+      <p class="preise-note">Weitere Tarife und Prepaidkarten auf Anfrage verfügbar.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider-section"><hr class="divider" /></div>
+
+<!-- KONTAKT -->
+<section id="kontakt" style="padding: 6rem 4rem;">
+  <div class="section-header kontakt-header">
+    <div class="section-label">Kontakt</div>
+    <h2 class="section-title">Melde dich bei uns</h2>
+    <p class="section-sub">Fragen zum Unterricht? Probestunde buchen? Wir freuen uns auf deine Nachricht.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; align-items: start;">
+    <div class="kontakt-info">
+      <div class="kontakt-item">
+        <div class="kontakt-icon">📍</div>
+        <div>
+          <div class="kontakt-item-title">Adresse</div>
+          <div class="kontakt-item-text">Nöldekestraße 19<br>21079 Hamburg-Wilstorf</div>
+        </div>
+      </div>
+      <div class="kontakt-item">
+        <div class="kontakt-icon">✉️</div>
+        <div>
+          <div class="kontakt-item-title">E-Mail</div>
+          <div class="kontakt-item-text"><a href="mailto:info@klangfabrik-harburg.de">info@klangfabrik-harburg.de</a></div>
+        </div>
+      </div>
+      <div class="kontakt-item">
+        <div class="kontakt-icon">📷</div>
+        <div>
+          <div class="kontakt-item-title">Instagram</div>
+          <div class="kontakt-item-text"><a href="https://instagram.com/klangfabrikharburg" target="_blank">@klangfabrikharburg</a></div>
+        </div>
+      </div>
+      <div class="kontakt-item">
+        <div class="kontakt-icon">🌐</div>
+        <div>
+          <div class="kontakt-item-title">Website</div>
+          <div class="kontakt-item-text"><a href="https://www.klangfabrik-harburg.de" target="_blank">www.klangfabrik-harburg.de</a></div>
+        </div>
+      </div>
+    </div>
+    <form class="kontakt-form" onsubmit="return false;">
+      <div class="form-row">
+        <input type="text" placeholder="Vorname" />
+        <input type="text" placeholder="Nachname" />
+      </div>
+      <input type="email" placeholder="E-Mail-Adresse" />
+      <select>
+        <option value="" disabled selected>Interesse an …</option>
+        <option>Gitarre</option>
+        <option>Schlagzeug</option>
+        <option>Klavier / Keyboard</option>
+        <option>Gesang</option>
+        <option>Saxophon / Klarinette</option>
+        <option>Geige / Cello</option>
+        <option>Ukulele</option>
+        <option>Band-Coaching</option>
+        <option>KlangGarten (3–6 Jahre)</option>
+        <option>Chor</option>
+        <option>Sonstiges</option>
+      </select>
+      <textarea placeholder="Deine Nachricht (optional)"></textarea>
+      <a href="mailto:info@klangfabrik-harburg.de" class="btn-primary" style="text-align:center;">
+        Probestunde anfragen →
+      </a>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Klang<span>Fabrik</span> Harburg</div>
+    <div class="footer-text" style="margin-top:0.4rem;">Die Musikschule in Hamburg-Harburg</div>
+  </div>
+  <div class="footer-text">© 2024 KlangFabrik Harburg · Nöldekestraße 19 · 21079 Hamburg</div>
+  <div class="footer-links">
+    <a href="#">Impressum</a>
+    <a href="#">Datenschutz</a>
+    <a href="mailto:info@klangfabrik-harburg.de">Kontakt</a>
+  </div>
+</footer>
+
+</body>
+</html>
